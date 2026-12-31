@@ -314,7 +314,7 @@ async function give() {
 $("#send").addEventListener("click", async () => { if (!await give()) toast("这里分享不了，长按图片试试"); });
 $("#save").addEventListener("click", async () => {
   if (inApp) return toast("长按图片，选「保存图片」");
-  if (ios) { if (!$("#send").hidden) { toast("选「存储图像」，就到相册里了"); if (await give()) return; } return toast("长按图片，选「存储到照片」"); }
+  if (ios) { if (!$("#send").hidden) { toast("选「保存图像」，就到相册里了"); if (await give()) return; } return toast("长按图片，选保存"); }
   try { const a = document.createElement("a"); a.href = urls[1]; a.download = "新年签.png"; document.body.append(a); a.click(); a.remove(); toast("已经开始保存。没找到的话，长按图片"); }
   catch (e) { toast("长按图片保存"); }
 });
