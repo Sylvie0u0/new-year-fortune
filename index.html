@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#efe6d6">
+<meta name="format-detection" content="telephone=no">
+<title>新年签</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 摇签、看签：按 390 宽画好，整体缩放 -->
+<main id="view"><div id="stage">
+  <div id="title" class="w"><canvas width="408" height="984" role="img" aria-label="新年签"></canvas></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="tap" role="button" tabindex="0" aria-label="摇签"></div>
+  <div id="home" class="w">
+    <p id="hint">点一下签筒</p>
+    <button id="motion" hidden>开启摇一摇</button>
+    <div id="set">
+      <span>对方</span><button data-who="他">他</button><button data-who="她">她</button><button data-who="TA">TA</button>
+      <span class="gap">声音</span><button id="snd">关</button>
+    </div>
+    <p id="note">你写的字只留在自己手机里</p>
+  </div>
+  <div id="hang" class="w"><div id="win" class="w"><div id="sheet" class="w"><canvas id="paper" width="660" height="2244"></canvas></div></div><div id="roll" class="w"></div></div>
+  <div id="words"></div>
+  <img id="seal" class="w" alt="明年还是你">
+  <div id="acts" class="w"><button id="ask" class="b1"></button><button id="again" class="b2">再求一支</button></div>
+</div></main>
+
+<!-- 贴回复 / 替他解签 / 空签各写一句：普通网页排版，方便打字 -->
+<section id="form" class="page" hidden>
+  <header><canvas id="mini" width="252" height="804" aria-hidden="true"></canvas><h1 id="fTitle"></h1></header>
+  <p id="fTip" class="tip"></p>
+  <div id="fields"></div>
+  <div class="row"><button id="fGo" class="b1"></button><button id="fBack" class="b2">回去看签</button></div>
+  <p class="tip">只留在你手机里，不会上传</p>
+</section>
+
+<!-- 出图 -->
+<section id="share" class="page" hidden>
+  <div id="shot"><img id="imgA" alt=""><img id="imgB" alt="新年签"><img id="stamp" class="w" alt=""></div>
+  <p class="tip" id="sTip">存不了的话，长按图片保存</p>
+  <div class="row"><button id="save" class="b1">保存到相册</button><button id="send" class="b2">分享</button></div>
+  <div class="row"><button id="edit" class="b2"></button><button id="more" class="b2">再求一支</button></div>
+</section>
+
+<!-- 复制失败时的备用 -->
+<div id="manual" hidden><div><p>没能自动复制。长按下面的字，全选，再复制：</p><textarea id="mText" readonly></textarea><button id="mOk" class="b1">复制好了</button></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>这个小游戏需要打开浏览器的 JavaScript 才能玩。</noscript>
+
+<script src="signs.js"></script>
+<script src="draw.js"></script>
+<script src="assets.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
